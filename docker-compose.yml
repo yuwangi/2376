@@ -1,0 +1,54 @@
+services:
+  # MySQL 数据库
+  db:
+    image: mysql:8.0
+    container_name: photowall_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: photowall
+      MYSQL_USER: photowall
+      MYSQL_PASSWORD: photowall123
+      TZ: Asia/Shanghai
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3376:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - photowall_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # 后端 API
+  backend:
+    build: ./backend
+    container_name: photowall_backend
+    restart: always
+    ports:
+      - "8376:8000"
+    volumes:
+      - uploads_data:/app/uploads
+    environment:
+      DATABASE_URL: mysql+pymysql://root:root@db:3306/photowall?charset=utf8mb4
+      TZ: Asia/Shanghai
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - photowall_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      timeout: 10s
+      retries: 5
+
+volumes:
+  db_data:
+  uploads_data:
+
+networks:
+  photowall_network:
+    driver: bridge
