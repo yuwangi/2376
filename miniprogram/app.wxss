@@ -1,0 +1,82 @@
+/* 全局样式 */
+page, view, text, image, button, input, textarea {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  width: auto;
+}
+
+page {
+  background: linear-gradient(160deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #333;
+}
+
+/* 页面顶部增加一个柔和的遮罩，增强沉浸感 */
+page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top right, rgba(255,255,255,0.1), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 公共卡片样式 */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+  padding: 32rpx;
+  margin: 24rpx;
+}
+
+/* 公共按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 16rpx rgba(102, 126, 234, 0.3);
+  transition: all 0.3s;
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 8rpx rgba(102, 126, 234, 0.3);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 16rpx rgba(245, 87, 108, 0.3);
+}
+
+/* 公共文本样式 */
+.text-primary {
+  color: #667eea;
+}
+
+.text-secondary {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.text-danger {
+  color: #f5576c;
+}

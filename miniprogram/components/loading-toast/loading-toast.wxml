@@ -1,0 +1,11 @@
+<!-- Loading 提示组件 -->
+<view class="loading-toast" wx:if="{{visible}}">
+  <view class="loading-content">
+    <view class="loading-icon" wx:if="{{type === 'loading'}}">
+      <view class="spinner"></view>
+    </view>
+    <view class="loading-icon success-icon" wx:if="{{type === 'success'}}">✓</view>
+    <view class="loading-icon error-icon" wx:if="{{type === 'error'}}">✕</view>
+    <text class="loading-text">{{message}}</text>
+  </view>
+</view>

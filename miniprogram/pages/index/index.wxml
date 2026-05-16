@@ -1,0 +1,49 @@
+<!-- 照片墙主页 -->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-left">
+      <text class="header-user">{{username}}</text>
+    </view>
+    <view class="header-right">
+      <button class="upload-btn" bindtap="goToUpload">上传</button>
+      <button class="logout-btn" bindtap="logout">退出</button>
+    </view>
+  </view>
+
+  <!-- 照片网格 -->
+  <view class="photo-grid" wx:if="{{photos.length > 0}}">
+    <view class="photo-item" wx:for="{{photos}}" wx:key="id" bindtap="previewPhoto" data-index="{{index}}">
+      <image class="photo-image" src="{{baseUrl + item.file_path}}" mode="aspectFill" lazy-load></image>
+      <view class="photo-info">
+        <text class="photo-title">{{item.title}}</text>
+        <text class="photo-time">{{item.upload_time_display}}</text>
+      </view>
+      <view class="photo-actions">
+        <button class="delete-btn" catchtap="confirmDelete" data-id="{{item.id}}" data-title="{{item.title}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{photos.length === 0 && !loading}}">
+    <text class="empty-icon">📷</text>
+    <text class="empty-text">还没有照片哦</text>
+    <text class="empty-hint">点击右上角按钮上传第一张照片吧~</text>
+  </view>
+
+  <!-- Loading Toast -->
+  <loading-toast id="loadingToast"></loading-toast>
+
+  <!-- 删除确认弹窗 -->
+  <custom-modal
+    visible="{{showDeleteModal}}"
+    title="确认删除"
+    message="确定要删除照片「{{deletePhotoTitle}}」吗？"
+    showCancel="{{true}}"
+    confirmText="删除"
+    cancelText="取消"
+    bind:confirm="deletePhoto"
+    bind:cancel="cancelDelete"
+  ></custom-modal>
+</view>

@@ -1,0 +1,62 @@
+<!-- 上传照片页面 -->
+<view class="container">
+  <view class="upload-card">
+    <view class="card-header">
+      <text class="card-title">上传新照片</text>
+    </view>
+
+    <!-- 照片选择 -->
+    <view class="form-item">
+      <text class="form-label">选择照片 <text class="required">*</text></text>
+      <view class="image-picker" bindtap="chooseImage">
+        <image wx:if="{{imagePath}}" class="preview-image" src="{{imagePath}}" mode="aspectFill"></image>
+        <view wx:else class="picker-placeholder">
+          <text class="picker-icon">📸</text>
+          <text class="picker-text">点击选择照片</text>
+        </view>
+      </view>
+      <text wx:if="{{errors.image}}" class="error-text">{{errors.image}}</text>
+    </view>
+
+    <!-- 照片标题 -->
+    <view class="form-item">
+      <text class="form-label">照片标题 <text class="required">*</text></text>
+      <input
+        class="form-input"
+        placeholder="请输入照片标题（1-100字）"
+        value="{{title}}"
+        bindinput="onTitleInput"
+        maxlength="100"
+      />
+      <text wx:if="{{errors.title}}" class="error-text">{{errors.title}}</text>
+    </view>
+
+    <!-- 照片描述 -->
+    <view class="form-item">
+      <text class="form-label">照片描述</text>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入照片描述（选填，最多500字）"
+        value="{{description}}"
+        bindinput="onDescriptionInput"
+        maxlength="500"
+      />
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="submitUpload">提交上传</button>
+  </view>
+
+  <!-- Loading Toast -->
+  <loading-toast id="loadingToast"></loading-toast>
+
+  <!-- 成功提示弹窗 -->
+  <custom-modal
+    visible="{{showSuccessModal}}"
+    title="上传成功"
+    message="照片已成功上传！"
+    showCancel="{{false}}"
+    confirmText="返回主页"
+    bind:confirm="backToHome"
+  ></custom-modal>
+</view>

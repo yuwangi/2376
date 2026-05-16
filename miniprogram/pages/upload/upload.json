@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "上传照片",
+  "usingComponents": {
+    "custom-modal": "../../components/custom-modal/custom-modal",
+    "loading-toast": "../../components/loading-toast/loading-toast"
+  }
+}

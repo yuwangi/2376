@@ -1,0 +1,21 @@
+<!-- 自定义弹窗组件 -->
+<view class="modal-mask" wx:if="{{visible}}" bindtap="onMaskTap" catchtouchmove="preventTouchMove">
+  <view class="modal-container" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{title}}</text>
+    </view>
+    
+    <view class="modal-content">
+      <text class="modal-message">{{message}}</text>
+    </view>
+    
+    <view class="modal-footer">
+      <button wx:if="{{showCancel}}" class="modal-btn modal-btn-cancel" bindtap="onCancel">
+        {{cancelText}}
+      </button>
+      <button class="modal-btn modal-btn-confirm" bindtap="onConfirm">
+        {{confirmText}}
+      </button>
+    </view>
+  </view>
+</view>
